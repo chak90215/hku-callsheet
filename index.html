@@ -102,4 +102,560 @@
             display: grid;
             grid-template-columns: repeat(5, 1fr);
             gap: 12px 5px;
-            padding: 15
+            padding: 15px 15px;
+            background: #fff;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 10px -6px rgba(0,0,0,0.1);
+        }
+
+        .talent-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .talent-item.inactive {
+            opacity: 0.25;
+            filter: grayscale(100%);
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            background: var(--primary);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease;
+        }
+
+        .talent-item:active .avatar {
+            transform: scale(0.9);
+        }
+
+        .talent-name {
+            font-size: 10px;
+            font-weight: 600;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        /* Timeline */
+        .timeline {
+            padding: 20px 15px;
+        }
+
+        .row {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            background: #fff;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            padding: 12px 10px;
+            transition: opacity 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        body.is-filtered .row.dimmed {
+            opacity: 0.15;
+        }
+
+        body.is-filtered .row.highlight {
+            opacity: 1;
+            border-color: #3182ce;
+            box-shadow: 0 4px 12px rgba(49, 130, 206, 0.15);
+            transform: scale(1.02);
+            background: #fff;
+        }
+
+        .time-badge {
+            width: 70px;
+            min-width: 70px;
+            padding: 6px 0;
+            text-align: center;
+            font-weight: 800;
+            font-size: 13px;
+            border-radius: 6px;
+            margin-right: 12px;
+        }
+
+        .bg-green { background-color: var(--green-tag); color: #2e7d32; }
+        .bg-blue { background-color: var(--blue-tag); color: #1565c0; }
+        .bg-gray { background-color: #edf2f7; color: #4a5568; }
+        .bg-yellow { background-color: var(--yellow-tag); color: #b7791f; }
+        .bg-red { background-color: #fed7d7; color: #c53030; }
+
+        .content {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 28px;
+        }
+
+        .title {
+            font-size: 14px;
+            font-weight: 700;
+            margin: 0 0 4px 0;
+            color: #1a202c;
+        }
+
+        .desc {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 8px;
+        }
+
+        .tag {
+            font-size: 10px;
+            padding: 3px 6px;
+            border-radius: 4px;
+            background: #f1f5f9;
+            color: #475569;
+            font-weight: 600;
+        }
+        
+        .tag.highlight {
+            background: #e2e8f0;
+            color: #1a202c;
+        }
+        
+        .notice {
+            background: #fffaf0;
+            border: 1px dashed #ed8936;
+            border-radius: 8px;
+            padding: 12px;
+            margin: 0 15px 15px;
+            font-size: 12px;
+            color: #dd6b20;
+            font-weight: 600;
+            text-align: center;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>HKU Photoshoot <span class="version">BATCH 3</span></h1>
+            <div class="date">Dec 29, 2026 (Tuesday) · Location: HKU & SJC</div>
+        </div>
+
+        <div class="info-cards">
+            <div class="card">MUA Arrive<span>07:50</span></div>
+            <div class="card">Crew Arrive<span>09:00</span></div>
+            <div class="card">Crew Wrap<span>17:50</span></div>
+        </div>
+
+        <div class="info-cards secondary">
+            <div class="card">Make Up Location<span>TBC</span></div>
+            <div class="card">Contact Person Info<span>TBC</span></div>
+        </div>
+        
+        <div class="notice">💡 Click an avatar to filter their specific schedule</div>
+
+        <div class="talent-grid" id="talentGrid">
+            <div class="talent-item" data-id="mua">
+                <div class="avatar" style="background: #1a202c;">💄</div>
+                <div class="talent-name">MUA</div>
+            </div>
+            <div class="talent-item" data-id="simay">
+                <div class="avatar" style="background: #e53e3e;">SI</div>
+                <div class="talent-name">Simay</div>
+            </div>
+            <div class="talent-item" data-id="lorraine">
+                <div class="avatar" style="background: #dd6b20;">LO</div>
+                <div class="talent-name">Lorraine</div>
+            </div>
+            <div class="talent-item" data-id="paco">
+                <div class="avatar" style="background: #d69e2e;">PA</div>
+                <div class="talent-name">Paco</div>
+            </div>
+            <div class="talent-item" data-id="sam">
+                <div class="avatar" style="background: #38a169;">SA</div>
+                <div class="talent-name">Sam</div>
+            </div>
+            <div class="talent-item" data-id="marco">
+                <div class="avatar" style="background: #319795;">MA</div>
+                <div class="talent-name">Marco</div>
+            </div>
+            <div class="talent-item" data-id="bryan">
+                <div class="avatar" style="background: #3182ce;">BR</div>
+                <div class="talent-name">Bryan</div>
+            </div>
+            <div class="talent-item" data-id="celine">
+                <div class="avatar" style="background: #805ad5;">CE</div>
+                <div class="talent-name">Celine</div>
+            </div>
+            <div class="talent-item" data-id="annissa">
+                <div class="avatar" style="background: #d53f8c;">AI</div>
+                <div class="talent-name">Annissa</div>
+            </div>
+            <div class="talent-item" data-id="anson">
+                <div class="avatar" style="background: #4a5568;">AN</div>
+                <div class="talent-name">Anson</div>
+            </div>
+            <div class="talent-item" data-id="thomas">
+                <div class="avatar" style="background: #2b6cb0;">TH</div>
+                <div class="talent-name">Thomas</div>
+            </div>
+            <div class="talent-item" data-id="jeffery">
+                <div class="avatar" style="background: #2c7a7b;">JE</div>
+                <div class="talent-name">Jeffery</div>
+            </div>
+            <div class="talent-item" data-id="abbie">
+                <div class="avatar" style="background: #b83280;">AB</div>
+                <div class="talent-name">Abbie</div>
+            </div>
+            <div class="talent-item" data-id="zelda">
+                <div class="avatar" style="background: #6b46c1;">ZE</div>
+                <div class="talent-name">Zelda</div>
+            </div>
+            <div class="talent-item" data-id="audrey">
+                <div class="avatar" style="background: #c53030;">AU</div>
+                <div class="talent-name">Audrey</div>
+            </div>
+            <div class="talent-item" data-id="samson">
+                <div class="avatar" style="background: #2f855a;">SM</div>
+                <div class="talent-name">Samson</div>
+            </div>
+        </div>
+
+        <div class="timeline">
+            
+            <div class="row" data-talents="mua">
+                <div class="time-badge bg-green">07:50</div>
+                <div class="content">
+                    <div class="title">MUA & HAIR Arrived</div>
+                    <div class="desc">Location: HKU · Station setup</div>
+                </div>
+            </div>
+
+            <div class="row" data-talents="simay,mua">
+                <div class="time-badge bg-red">08:00</div>
+                <div class="content">
+                    <div class="title">Simay Arrived</div>
+                    <div class="desc">Make up & hair: 30 mins (08:00 - 08:30)</div>
+                </div>
+            </div>
+
+            <div class="row" data-talents="lorraine,mua">
+                <div class="time-badge bg-red">08:30</div>
+                <div class="content">
+                    <div class="title">Lorraine Arrived</div>
+                    <div class="desc">Make up & hair: 30 mins (08:30 - 09:00)</div>
+                </div>
+            </div>
+
+            <div class="row" data-talents="paco,mua">
+                <div class="time-badge bg-red">09:00</div>
+                <div class="content">
+                    <div class="title">Paco Arrived</div>
+                    <div class="desc">Make up & hair: 20 mins (09:00 - 09:20)</div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="time-badge bg-gray">09:00</div>
+                <div class="content">
+                    <div class="title">Crew Arrived</div>
+                    <div class="desc">Location: HKU · Equipment setup</div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="time-badge bg-gray">09:15</div>
+                <div class="content">
+                    <div class="title">HKU Team Arrived</div>
+                </div>
+            </div>
+
+            <div class="row" data-talents="simay,lorraine,paco">
+                <div class="time-badge bg-blue">09:30</div>
+                <div class="content">
+                    <div class="title">Shot 1</div>
+                    <div class="desc">📍 HKU</div>
+                    <div class="tags">
+                        <span class="tag highlight">Simay</span>
+                        <span class="tag highlight">Lorraine</span>
+                        <span class="tag highlight">Paco</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row" data-talents="sam,mua">
+                <div class="time-badge bg-red">09:30</div>
+                <div class="content">
+                    <div class="title">Sam Arrived</div>
+                    <div class="desc">Make up & hair: 30 mins (09:30 - 10:00)</div>
+                </div>
+            </div>
+
+            <div class="row" data-talents="marco,mua">
+                <div class="time-badge bg-red">10:00</div>
+                <div class="content">
+                    <div class="title">Marco Arrived</div>
+                    <div class="desc">Make up & hair: 30 mins (10:00 - 10:30)</div>
+                </div>
+            </div>
+
+            <div class="row" data-talents="bryan,mua">
+                <div class="time-badge bg-red">10:30</div>
+                <div class="content">
+                    <div class="title">Bryan Arrived</div>
+                    <div class="desc">Make up & hair: 20 mins (10:30 - 10:50)</div>
+                </div>
+            </div>
+
+            <div class="row" data-talents="simay,lorraine,paco,sam,marco">
+                <div class="time-badge bg-blue">10:45</div>
+                <div class="content">
+                    <div class="title">Shot 2</div>
+                    <div class="desc">📍 HKU</div>
+                    <div class="tags">
+                        <span class="tag highlight">Simay</span>
+                        <span class="tag highlight">Lorraine</span>
+                        <span class="tag highlight">Paco</span>
+                        <span class="tag highlight">Sam</span>
+                        <span class="tag highlight">Marco</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row" data-talents="celine,mua">
+                <div class="time-badge bg-red">10:50</div>
+                <div class="content">
+                    <div class="title">Celine Arrived</div>
+                    <div class="desc">Make up & hair: 30 mins (10:50 - 11:20)</div>
+                </div>
+            </div>
+
+            <div class="row" data-talents="mua">
+                <div class="time-badge bg-green">11:20</div>
+                <div class="content">
+                    <div class="title">MUA & HAIR Change Location to SJC</div>
+                    <div class="desc">Transit: 30 mins</div>
+                </div>
+            </div>
+
+            <div class="row" data-talents="mua">
+                <div class="time-badge bg-yellow">11:50</div>
+                <div class="content">
+                    <div class="title">MUA & HAIR Arrived SJC & Lunch Time</div>
+                    <div class="desc">Break until 12:30 (40 mins)</div>
+                </div>
+            </div>
+
+            <div class="row" data-talents="sam,marco,bryan,celine">
+                <div class="time-badge bg-blue">12:00</div>
+                <div class="content">
+                    <div class="title">Shot 3</div>
+                    <div class="desc">📍 HKU</div>
+                    <div class="tags">
+                        <span class="tag highlight">Sam</span>
+                        <span class="tag highlight">Marco</span>
+                        <span class="tag highlight">Bryan</span>
+                        <span class="tag highlight">Celine</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row" data-talents="annissa,mua">
+                <div class="time-badge bg-red">12:30</div>
+                <div class="content">
+                    <div class="title">Annissa Arrived</div>
+                    <div class="desc">📍 SJC · Make up & hair: 30 mins (12:30 - 13:00)</div>
+                </div>
+            </div>
+
+            <div class="row" data-talents="anson,mua">
+                <div class="time-badge bg-red">13:00</div>
+                <div class="content">
+                    <div class="title">Anson Arrived</div>
+                    <div class="desc">📍 SJC · Make up & hair: 30 mins (13:00 - 13:30)</div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="time-badge bg-yellow">13:00</div>
+                <div class="content">
+                    <div class="title">Crew Lunch Time</div>
+                    <div class="desc">Break until 14:00 (60 mins)</div>
+                </div>
+            </div>
+
+            <div class="row" data-talents="thomas,mua">
+                <div class="time-badge bg-red">13:30</div>
+                <div class="content">
+                    <div class="title">Thomas Arrived</div>
+                    <div class="desc">📍 SJC · Make up & hair: 20 mins (13:30 - 13:50)</div>
+                </div>
+            </div>
+
+            <div class="row" data-talents="jeffery,mua">
+                <div class="time-badge bg-red">13:50</div>
+                <div class="content">
+                    <div class="title">Jeffery Arrived</div>
+                    <div class="desc">📍 SJC · Make up & hair: 20 mins (13:50 - 14:10)</div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="time-badge bg-gray">14:00</div>
+                <div class="content">
+                    <div class="title">Crew Change Location to SJC</div>
+                    <div class="desc">Transit to SJC</div>
+                </div>
+            </div>
+
+            <div class="row" data-talents="abbie,mua">
+                <div class="time-badge bg-red">14:10</div>
+                <div class="content">
+                    <div class="title">Abbie Arrived</div>
+                    <div class="desc">📍 SJC · Make up & hair: 30 mins (14:10 - 14:40)</div>
+                </div>
+            </div>
+
+            <div class="row" data-talents="annissa,anson,thomas,jeffery">
+                <div class="time-badge bg-blue">14:30</div>
+                <div class="content">
+                    <div class="title">Shot 4</div>
+                    <div class="desc">📍 SJC</div>
+                    <div class="tags">
+                        <span class="tag highlight">Annissa</span>
+                        <span class="tag highlight">Anson</span>
+                        <span class="tag highlight">Thomas</span>
+                        <span class="tag highlight">Jeffery</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row" data-talents="zelda,mua">
+                <div class="time-badge bg-red">14:40</div>
+                <div class="content">
+                    <div class="title">Zelda Arrived</div>
+                    <div class="desc">📍 SJC · Make up & hair: 30 mins (14:40 - 15:10)</div>
+                </div>
+            </div>
+
+            <div class="row" data-talents="audrey,mua">
+                <div class="time-badge bg-red">15:10</div>
+                <div class="content">
+                    <div class="title">Audrey Arrived</div>
+                    <div class="desc">📍 SJC · Make up & hair: 30 mins (15:10 - 15:40)</div>
+                </div>
+            </div>
+
+            <div class="row" data-talents="mua">
+                <div class="time-badge bg-green">15:40</div>
+                <div class="content">
+                    <div class="title">MUA & HAIR Wrap</div>
+                    <div class="desc">Pack up makeup station</div>
+                </div>
+            </div>
+
+            <div class="row" data-talents="samson">
+                <div class="time-badge bg-gray">16:00</div>
+                <div class="content">
+                    <div class="title">Samson Arrived</div>
+                    <div class="desc">📍 SJC</div>
+                </div>
+            </div>
+
+            <div class="row" data-talents="thomas,jeffery,abbie,zelda,audrey">
+                <div class="time-badge bg-blue">16:10</div>
+                <div class="content">
+                    <div class="title">Shot 5</div>
+                    <div class="desc">📍 SJC</div>
+                    <div class="tags">
+                        <span class="tag highlight">Thomas</span>
+                        <span class="tag highlight">Jeffery</span>
+                        <span class="tag highlight">Abbie</span>
+                        <span class="tag highlight">Zelda</span>
+                        <span class="tag highlight">Audrey</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="time-badge bg-gray">17:50</div>
+                <div class="content">
+                    <div class="title">Crew Wrap! 🎉</div>
+                    <div class="desc">Pack up equipment, end of shoot.</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const talentItems = document.querySelectorAll('.talent-item');
+            const timelineRows = document.querySelectorAll('.row');
+            const body = document.body;
+            let activeTalentId = null;
+
+            talentItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const id = item.dataset.id;
+                    
+                    // If clicking the already active talent, turn off filter
+                    if (activeTalentId === id) {
+                        activeTalentId = null;
+                        body.classList.remove('is-filtered');
+                        
+                        talentItems.forEach(t => t.classList.remove('inactive'));
+                        timelineRows.forEach(row => {
+                            row.classList.remove('highlight', 'dimmed');
+                        });
+                    } 
+                    // Turn on/switch filter
+                    else {
+                        activeTalentId = id;
+                        body.classList.add('is-filtered');
+                        
+                        // Update avatars
+                        talentItems.forEach(t => {
+                            if (t.dataset.id === id) t.classList.remove('inactive');
+                            else t.classList.add('inactive');
+                        });
+                        
+                        // Update timeline rows
+                        timelineRows.forEach(row => {
+                            const rowTalents = row.dataset.talents ? row.dataset.talents.split(',') : [];
+                            if (rowTalents.includes(id)) {
+                                row.classList.add('highlight');
+                                row.classList.remove('dimmed');
+                            } else {
+                                row.classList.add('dimmed');
+                                row.classList.remove('highlight');
+                            }
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
